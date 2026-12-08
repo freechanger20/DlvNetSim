@@ -24,7 +24,7 @@ jobs:
           cd NetSim
           python -m pip install --upgrade pip pyinstaller pillow
           python -c "import PIL; print('Pillow', PIL.__version__)"
-          pyinstaller --noconfirm --onefile --windowed --name NetSim --icon netsim.ico --add-data "netsim.ico;." --hidden-import PIL.Image --hidden-import PIL.ImageDraw --hidden-import PIL.ImageFont --collect-submodules PIL netsim.py
+          pyinstaller --noconfirm --onefile --windowed --name NetSim --icon netsim.ico --add-data "netsim.ico;." --add-data "images;images" --hidden-import PIL.Image --hidden-import PIL.ImageDraw --hidden-import PIL.ImageFont --collect-submodules PIL netsim.py
           Copy-Item dist\NetSim.exe ..\NetSim.exe
 
       - uses: softprops/action-gh-release@v2
